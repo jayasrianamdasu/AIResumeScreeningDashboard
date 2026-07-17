@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     const apiFormData = new FormData();
     apiFormData.append('file', file);
 
-    const response = await fetch(`http://127.0.0.1:8000/resumes/upload?job_id=${jobId}`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'}/resumes/upload?job_id=${jobId}`, {
       method: 'POST',
       body: apiFormData
     });
@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     const data = await response.json();
     
     // Fetch job details to compute missing skills accurately
-    const jobResponse = await fetch('http://127.0.0.1:8000/jobs/');
+    const jobResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'}/jobs/`);
     let missingSkills: string[] = [];
     let requiredSkills: string[] = [];
     if (jobResponse.ok) {

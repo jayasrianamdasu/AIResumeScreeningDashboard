@@ -81,7 +81,7 @@ export default function CandidatesPage({ params }: { params: Promise<{ jobId: st
 
     const fetchData = async () => {
       try {
-        const jobRes = await fetch('http://127.0.0.1:8000/jobs/');
+        const jobRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'}/jobs/`);
         let reqSkills: string[] = [];
 
         if (jobRes.ok) {
@@ -93,7 +93,7 @@ export default function CandidatesPage({ params }: { params: Promise<{ jobId: st
           }
         }
 
-        const candidatesRes = await fetch(`http://127.0.0.1:8000/resumes/${jobId}`);
+        const candidatesRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'}/resumes/${jobId}`);
         if (candidatesRes.ok) {
           const data = await candidatesRes.json();
           if (Array.isArray(data)) {
@@ -170,7 +170,7 @@ export default function CandidatesPage({ params }: { params: Promise<{ jobId: st
           aiSummary: data.ai_summary || ""
         };
 
-        const refreshRes = await fetch(`http://127.0.0.1:8000/resumes/${jobId}`);
+        const refreshRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'}/resumes/${jobId}`);
         if (refreshRes.ok) {
           const freshData = await refreshRes.json();
           const reqSkills = job?.required_skills || [];

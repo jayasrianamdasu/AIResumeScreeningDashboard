@@ -17,7 +17,7 @@ export default function JobsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/jobs/')
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'}/jobs/`)
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {
